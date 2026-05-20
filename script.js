@@ -162,3 +162,22 @@ function loadSpells() {
 if (page.includes("character.html")) loadCharacters();
 if (page.includes("baguette.html")) loadWands();
 if (page.includes("spell.html")) loadSpells();
+
+
+const toggle = document.getElementById("theme-toggle");
+
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    // Change icon
+    toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+
+    // Sauvegarde du thème
+    localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+});
+
+// Charger le thème sauvegardé
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    toggle.textContent = "☀️";
+}
