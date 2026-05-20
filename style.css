@@ -7,7 +7,7 @@
 
 body {
     margin: 0;
-    padding: 0;
+    padding: 0 0 100px 0;
     font-family: "Magic", sans-serif;
     color: white;
     background: linear-gradient(135deg, rgb(10, 14, 26) 0%, rgb(26, 26, 46) 50%, rgb(22, 33, 62) 100%);
@@ -208,4 +208,18 @@ main .spells h3 {
 main .spells p {
     font-size: 30px;
     white-space: pre-line;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: black;
+    color: #ffc400;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 20px;
+    border-top: 2px solid #ffc400;
+    z-index: 1000;
 }
