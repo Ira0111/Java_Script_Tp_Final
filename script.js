@@ -1,4 +1,36 @@
-const page = window.location.pathname;
+// ------------------------------------------------------
+// 1. Light / Dark Mode (fonctionne sur toutes les pages)
+// ------------------------------------------------------
+
+const toggle = document.getElementById("theme-toggle");
+
+if (toggle) {
+
+    // Appliquer le thème sauvegardé
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        toggle.textContent = "☀️";
+    }
+
+    toggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+
+        // Changer l’icône
+        toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+
+        // Sauvegarder
+        localStorage.setItem(
+            "theme",
+            document.body.classList.contains("dark") ? "dark" : "light"
+        );
+    });
+}
+
+
+
+// ------------------------------------------------------
+// 2. Characters (HP API)
+// ------------------------------------------------------
 
 function loadCharacters() {
     let allCharacters = [];
@@ -10,56 +42,48 @@ function loadCharacters() {
             displayCharacters(allCharacters);
         });
 
-    function displayCharacters(personnages) {
+    function displayCharacters(list) {
         const container = document.querySelector(".characters");
         container.innerHTML = "";
 
-        personnages.forEach(p => {
+        list.forEach(p => {
 
             if (!p.image || p.image.trim() === "") return;
 
             const article = document.createElement("article");
 
-            const image = document.createElement("img");
-            image.src = p.image;
-
-            const name = document.createElement("h3");
-            name.textContent = p.name;
-
-            const birthdate = document.createElement("p");
-            birthdate.textContent = "Date de naissance : " + (p.dateOfBirth || "Inconnue");
-
-            const house = document.createElement("p");
-            house.textContent = "Maison : " + (p.house || "Aucune");
-
-            const ancestry = document.createElement("p");
-            ancestry.textContent = "Sang : " + (p.ancestry || "Inconnu");
-
-            const actor = document.createElement("p");
-            actor.textContent = "Acteur : " + (p.actor || "Inconnu");
-
             if (p.house) article.classList.add(p.house.toLowerCase());
 
-            article.appendChild(image);
-            article.appendChild(name);
-            article.appendChild(birthdate);
-            article.appendChild(house);
-            article.appendChild(ancestry);
-            article.appendChild(actor);
+            article.innerHTML = `
+                <img src="${p.image}" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <p><strong>Date de naissance :</strong> ${p.dateOfBirth || "Inconnue"}</p>
+                <p><strong>Maison :</strong> ${p.house || "Aucune"}</p>
+                <p><strong>Sang :</strong> ${p.ancestry || "Inconnu"}</p>
+                <p><strong>Acteur :</strong> ${p.actor || "Inconnu"}</p>
+            `;
 
             container.appendChild(article);
         });
     }
 
-    // Recherche
-    document.getElementById("search").addEventListener("input", function () {
-        const value = this.value.toLowerCase();
-        const filtered = allCharacters.filter(p =>
-            p.name.toLowerCase().includes(value)
-        );
-        displayCharacters(filtered);
-    });
+    const search = document.getElementById("search");
+    if (search) {
+        search.addEventListener("input", function () {
+            const value = this.value.toLowerCase();
+            const filtered = allCharacters.filter(p =>
+                p.name.toLowerCase().includes(value)
+            );
+            displayCharacters(filtered);
+        });
+    }
 }
+
+
+
+// ------------------------------------------------------
+// 3. Wands (HP API)
+// ------------------------------------------------------
 
 function loadWands() {
     let allWands = [];
@@ -71,50 +95,46 @@ function loadWands() {
             displayWands(allWands);
         });
 
-    function displayWands(personnages) {
+    function displayWands(list) {
         const container = document.querySelector(".wand");
         container.innerHTML = "";
 
-        personnages.forEach(p => {
+        list.forEach(p => {
 
-            if (!p.wand || (!p.wand.wood && !p.wand.core && !p.wand.length)) {
-                return;
-            }
+            if (!p.wand || (!p.wand.wood && !p.wand.core && !p.wand.length)) return;
 
             const article = document.createElement("article");
 
-            const name = document.createElement("h3");
-            name.textContent = p.name;
-
-            const wood = document.createElement("p");
-            wood.textContent = "Bois : " + (p.wand.wood || "Inconnu");
-
-            const core = document.createElement("p");
-            core.textContent = "Cœur : " + (p.wand.core || "Inconnu");
-
-            const length = document.createElement("p");
-            length.textContent = "Longueur : " + (p.wand.length || "Inconnue");
-
             if (p.house) article.classList.add(p.house.toLowerCase());
 
-            article.appendChild(name);
-            article.appendChild(wood);
-            article.appendChild(core);
-            article.appendChild(length);
+            article.innerHTML = `
+                <h3>${p.name}</h3>
+                <p><strong>Bois :</strong> ${p.wand.wood || "Inconnu"}</p>
+                <p><strong>Cœur :</strong> ${p.wand.core || "Inconnu"}</p>
+                <p><strong>Longueur :</strong> ${p.wand.length || "Inconnue"}</p>
+            `;
 
             container.appendChild(article);
         });
     }
 
-    // Recherche
-    document.getElementById("search").addEventListener("input", function () {
-        const value = this.value.toLowerCase();
-        const filtered = allWands.filter(p =>
-            p.name.toLowerCase().includes(value)
-        );
-        displayWands(filtered);
-    });
+    const search = document.getElementById("search");
+    if (search) {
+        search.addEventListener("input", function () {
+            const value = this.value.toLowerCase();
+            const filtered = allWands.filter(p =>
+                p.name.toLowerCase().includes(value)
+            );
+            displayWands(filtered);
+        });
+    }
 }
+
+
+
+// ------------------------------------------------------
+// 4. Spells (HP API)
+// ------------------------------------------------------
 
 function loadSpells() {
     let allSpells = [];
@@ -126,58 +146,105 @@ function loadSpells() {
             displaySpells(allSpells);
         });
 
-    function displaySpells(spells) {
+    function displaySpells(list) {
         const container = document.querySelector(".spells");
         container.innerHTML = "";
 
-        spells.forEach(spell => {
-
+        list.forEach(spell => {
             const article = document.createElement("article");
 
-            const name = document.createElement("h3");
-            name.textContent = spell.name;
-
-            const description = document.createElement("p");
-            description.textContent = spell.description || "Aucune description";
-
-            article.appendChild(name);
-            article.appendChild(description);
+            article.innerHTML = `
+                <h3>${spell.name}</h3>
+                <p>${spell.description || "Aucune description"}</p>
+            `;
 
             container.appendChild(article);
         });
     }
 
-    // Recherche
-    document.getElementById("search").addEventListener("input", function () {
-        const value = this.value.toLowerCase();
-
-        const filtered = allSpells.filter(spell =>
-            spell.name.toLowerCase().includes(value)
-        );
-
-        displaySpells(filtered);
-    });
+    const search = document.getElementById("search");
+    if (search) {
+        search.addEventListener("input", function () {
+            const value = this.value.toLowerCase();
+            const filtered = allSpells.filter(spell =>
+                spell.name.toLowerCase().includes(value)
+            );
+            displaySpells(filtered);
+        });
+    }
 }
+
+
+
+// ------------------------------------------------------
+// 5. Potions (PotterDB)
+// ------------------------------------------------------
+
+async function loadPotions() {
+    try {
+        const response = await fetch("https://api.potterdb.com/v1/potions");
+        const json = await response.json();
+
+        const potions = json.data;
+
+        const excludedSources = [
+            "Hogwarts Mystery",
+            "Magic Awakened",
+            "Wizards Unite",
+            "Puzzles & Spells"
+        ];
+
+        const filteredPotions = potions.filter(potion => {
+            const sources = potion.attributes.sources || [];
+            return !sources.some(src => excludedSources.includes(src));
+        });
+
+        function displayPotions(list) {
+            const container = document.querySelector(".potions");
+            container.innerHTML = "";
+
+            list.forEach(potion => {
+                const info = potion.attributes;
+
+                const card = document.createElement("article");
+                card.classList.add("potion-card");
+
+                card.innerHTML = `
+                    <h3>${info.name}</h3>
+                    <p><strong>Effet :</strong> ${info.effect || "Inconnu"}</p>
+                    <p><strong>Difficulté :</strong> ${info.difficulty || "Inconnue"}</p>
+                    ${info.image ? `<img src="${info.image}" alt="${info.name}">` : ""}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        displayPotions(filteredPotions);
+
+        const search = document.getElementById("search");
+        if (search) {
+            search.addEventListener("input", function () {
+                const value = this.value.toLowerCase();
+                const result = filteredPotions.filter(potion =>
+                    potion.attributes.name.toLowerCase().includes(value)
+                );
+                displayPotions(result);
+            });
+        }
+
+    } catch (error) {
+        console.error("Erreur API PotterDB :", error);
+    }
+}
+
+
+
+// ------------------------------------------------------
+// 6. Page Loader
+// ------------------------------------------------------
 
 if (page.includes("character.html")) loadCharacters();
-if (page.includes("baguette.html")) loadWands();
+if (page.includes("wand.html")) loadWands();
 if (page.includes("spell.html")) loadSpells();
-
-
-const toggle = document.getElementById("theme-toggle");
-
-toggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-
-    // Change icon
-    toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
-
-    // Sauvegarde du thème
-    localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
-});
-
-// Charger le thème sauvegardé
-if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
-    toggle.textContent = "☀️";
-}
+if (page.includes("potions.html")) loadPotions();

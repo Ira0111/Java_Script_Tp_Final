@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="An interactive page dedicated to the Harry Potter universe, featuring the characters, their houses, their wands, and their spells, with a dynamic light/dark theme and an immersive interface.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
+    <title>Harry Potter</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <img src="./images/logo.svg" alt="Logo Harry Potter">
+            <div class="navigation">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="character.html">Character</a></li>
+                    <li><a href="#">Wand</a></li>
+                    <li><a href="spell.html">Spell</a></li>
+                    <li><a href="potions.html">Potion</a></li>
+                </ol>
+            </div>
+        </nav>
+        <div class="search-container">
+            <input type="text" id="search" placeholder="Search for a wand...">
+            <label for="search" class="search-icon">
+                <img src="./images/loupelogo.svg" alt="Magnifying glass icon for search">
+            </label>
+        </div>
+        <button id="theme-toggle">🌙</button>
+    </header>
+    <main>
+        <h2>Wands</h2>
+        <div class="wand">
+        </div>
+    </main>
+    <footer>
+        <p>© 2026 Harry Potter Fan Project — Directed by Alexane</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

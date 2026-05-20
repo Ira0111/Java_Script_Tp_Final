@@ -20,7 +20,7 @@
     --hover-default: #a47cff;
 
     --header-bg: #e3e6ef;
-    --header-text: #111;
+    --header-text: #ebb401;
 
     --search-bg: #f0f0f5;
     --search-text: #111;
@@ -28,13 +28,13 @@
 }
 
 body.dark {
-    --bg: linear-gradient(135deg, rgb(10, 14, 26) 0%, rgb(26, 26, 46) 50%, rgb(22, 33, 62) 100%);
+    --bg: linear-gradient(135deg, #0e1324 0%, #1a1a2e 50%, #16213e 100%);
     --text: white;
     --card-bg: #111;
     --border: #111;
     --hover-default: #7aa2ff;
 
-    --header-bg: 111;
+    --header-bg: #111;
     --header-text: #ffc400;
 
     --search-bg: #1a1a1a;
@@ -146,7 +146,8 @@ main h2 {
 
 main .characters h3,
 main .wand h3,
-main .spells h3 {
+main .spells h3,
+main .potions h3 {
     font-size: 40px;
     font-weight: normal;
     color: var(--text);
@@ -154,7 +155,8 @@ main .spells h3 {
 
 main .characters p,
 main .wand p,
-main .spells p {
+main .spells p,
+main .potions p {
     font-size: 30px;
     white-space: pre-line;
     color: var(--text);
@@ -162,19 +164,22 @@ main .spells p {
 
 main .characters,
 main .wand,
-main .spells {
+main .spells,
+main .potions {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     padding: 20px;
 }
 
+
 /* =========================================================
    CARDS (personnages, baguettes, sorts)
 ========================================================= */
 .characters article,
 .wand article,
-.spells article {
+.spells article,
+.potions article {
     padding: 15px;
     border-radius: 10px;
     color: var(--text);
@@ -184,12 +189,14 @@ main .spells {
 /* Cartes SANS maison */
 .characters article:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
 .wand article:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
-.spells article:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff) {
+.spells article:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
+.potions article:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff) {
     background: var(--card-bg);
     border: 4px solid var(--border);
 }
 
-main .characters img {
+main .characters img,
+main .potions img {
     width: 200px;
     height: 300px;
     object-fit: cover;
@@ -225,7 +232,8 @@ main .characters img {
 
 /* Hover par défaut (sans maison) */
 .characters article:hover:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
-.wand article:hover:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff) {
+.wand article:hover:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
+.potions article:hover:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff) {
     transform: translateY(-10px);
     box-shadow: 0 0 20px var(--hover-default);
     border-color: var(--hover-default);
