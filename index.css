@@ -1,0 +1,129 @@
+@font-face {
+    font-family: "Magic";
+    src: url("assets/fonts/MagicSchoolOne.ttf") format("truetype");
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Magic", sans-serif;
+    color: white;
+    background: linear-gradient(135deg, rgb(10, 14, 26) 0%, rgb(26, 26, 46) 50%, rgb(22, 33, 62) 100%);
+}
+
+/* NAV IDENTIQUE AUX AUTRES PAGES */
+header nav {
+    background-color: black;
+    display: flex;
+    align-items: center;
+    color: #ffc400;
+    gap: 300px;
+}
+
+header nav img {
+    display: flex;
+    align-items: left;
+}
+
+header nav .navigation {
+    font-size: 40px;
+}
+
+header nav .navigation ol {
+    list-style: none;
+    gap: 150px;
+    display: flex;
+}
+
+header nav .navigation ol li a {
+    text-decoration: none;
+    color: #ffc400;
+}
+
+header nav .navigation ol li a:hover {
+    color: #b58801;
+}
+
+/* TITRE D'ACCUEIL */
+#home-title {
+    text-align: center;
+    font-size: 80px;
+    margin-top: 40px;
+    color: #ffc400;
+    text-shadow: 0 0 15px #b58801;
+}
+
+#home-subtitle {
+    text-align: center;
+    font-size: 40px;
+    color: #d4af37;
+    margin-bottom: 40px;
+}
+
+/* GRILLE DES 3 CARTES */
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding: 40px 80px;
+}
+
+.home-card {
+    padding: 25px;
+    border-radius: 10px;
+    background: #111;
+    color: white;
+    border: 4px solid transparent;
+    text-decoration: none;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.home-card h3 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.home-card p {
+    font-size: 30px;
+}
+
+/* Effet hover magique */
+.home-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #000000;
+}
+
+.home-card {
+    padding: 25px;
+    border-radius: 10px;
+    background: #111;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.3s;
+
+    border: 6px solid;
+    border-image: linear-gradient(
+        45deg,
+        #740001,
+        #1a472a,
+        #0e1a40,
+        #ffdb00
+    ) 1;
+}
+
+.quote {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    color: white;
+    font-size: 35px;
+}
+
+.quote span {
+    display: block;
+    margin-top: 10px;
+    font-size: 28px;
+    opacity: 0.8;
+}
