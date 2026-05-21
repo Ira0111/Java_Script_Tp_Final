@@ -2,36 +2,54 @@
 // 1. Light / Dark Mode (fonctionne sur toutes les pages)
 // ------------------------------------------------------
 
-const toggle = document.getElementById("theme-toggle");
+// Deux boutons : desktop + mobile
+const toggleDesktop = document.getElementById("theme-toggle-desktop");
+const toggleMobile = document.getElementById("theme-toggle-mobile");
 
-if (toggle) {
-
-    // Appliquer le thème sauvegardé
+// Fonction commune
+function applyTheme() {
     if (localStorage.getItem("theme") === "dark") {
         document.body.classList.add("dark");
-        toggle.textContent = "☀️";
+        if (toggleDesktop) toggleDesktop.textContent = "☀️";
+        if (toggleMobile) toggleMobile.textContent = "☀️";
+    } else {
+        document.body.classList.remove("dark");
+        if (toggleDesktop) toggleDesktop.textContent = "🌙";
+        if (toggleMobile) toggleMobile.textContent = "🌙";
     }
+}
 
-    toggle.addEventListener("click", () => {
-        document.body.classList.toggle("dark");
+// Appliquer le thème au chargement
+applyTheme();
 
-        // Changer l’icône
-        toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+// Fonction de bascule
+function toggleTheme() {
+    const isDark = document.body.classList.toggle("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    applyTheme();
+}
 
-        // Sauvegarder
-        localStorage.setItem(
-            "theme",
-            document.body.classList.contains("dark") ? "dark" : "light"
-        );
+// Écouteurs pour les deux boutons
+if (toggleDesktop) toggleDesktop.addEventListener("click", toggleTheme);
+if (toggleMobile) toggleMobile.addEventListener("click", toggleTheme);
+
+
+// ------------------------------------------------------
+// 2. Menu Burger
+// ------------------------------------------------------
+const burger = document.getElementById("burger");
+const nav = document.querySelector("header nav .navigation");
+
+if (burger && nav) {
+    burger.addEventListener("click", () => {
+        nav.classList.toggle("open");
     });
 }
 
 
-
 // ------------------------------------------------------
-// 2. Characters (HP API)
+// 3. Characters (HP API)
 // ------------------------------------------------------
-
 function loadCharacters() {
     let allCharacters = [];
 
@@ -47,11 +65,9 @@ function loadCharacters() {
         container.innerHTML = "";
 
         list.forEach(p => {
-
             if (!p.image || p.image.trim() === "") return;
 
             const article = document.createElement("article");
-
             if (p.house) article.classList.add(p.house.toLowerCase());
 
             article.innerHTML = `
@@ -80,11 +96,9 @@ function loadCharacters() {
 }
 
 
-
 // ------------------------------------------------------
-// 3. Wands (HP API)
+// 4. Wands (HP API)
 // ------------------------------------------------------
-
 function loadWands() {
     let allWands = [];
 
@@ -100,11 +114,9 @@ function loadWands() {
         container.innerHTML = "";
 
         list.forEach(p => {
-
             if (!p.wand || (!p.wand.wood && !p.wand.core && !p.wand.length)) return;
 
             const article = document.createElement("article");
-
             if (p.house) article.classList.add(p.house.toLowerCase());
 
             article.innerHTML = `
@@ -131,11 +143,9 @@ function loadWands() {
 }
 
 
-
 // ------------------------------------------------------
-// 4. Spells (HP API)
+// 5. Spells (HP API)
 // ------------------------------------------------------
-
 function loadSpells() {
     let allSpells = [];
 
@@ -175,11 +185,9 @@ function loadSpells() {
 }
 
 
-
 // ------------------------------------------------------
-// 5. Potions (PotterDB)
+// 6. Potions (PotterDB)
 // ------------------------------------------------------
-
 async function loadPotions() {
     try {
         const response = await fetch("https://api.potterdb.com/v1/potions");
@@ -207,7 +215,6 @@ async function loadPotions() {
                 const info = potion.attributes;
 
                 const card = document.createElement("article");
-                card.classList.add("potion-card");
 
                 card.innerHTML = `
                     <h3>${info.name}</h3>
@@ -239,12 +246,10 @@ async function loadPotions() {
 }
 
 
-
 // ------------------------------------------------------
-// 6. Page Loader
+// 7. Page Loader
 // ------------------------------------------------------
-
-if (page.includes("character.html")) loadCharacters();
-if (page.includes("wand.html")) loadWands();
-if (page.includes("spell.html")) loadSpells();
-if (page.includes("potions.html")) loadPotions();
+if (window.location.href.includes("character.html")) loadCharacters();
+if (window.location.href.includes("wand.html")) loadWands();
+if (window.location.href.includes("spell.html")) loadSpells();
+if (window.location.href.includes("potions.html")) loadPotions();

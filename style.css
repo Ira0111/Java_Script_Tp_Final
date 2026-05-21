@@ -1,19 +1,22 @@
 /* =========================================================
-   FONT
+   POLICES
 ========================================================= */
 @font-face {
     font-family: "Magic";
     src: url("assets/fonts/MagicSchoolOne.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
 }
 
-/* =========================================================
-   THEME VARIABLES
-========================================================= */
+@font-face {
+    font-family: "DumFont";
+    src: url("assets/fonts/dum1.ttf") format("truetype");
+}
 
+
+/* =========================================================
+   VARIABLES LIGHT / DARK
+========================================================= */
 :root {
-    --bg: linear-gradient(135deg, #d7d9e2 0%, #c7c9d4 50%, #b8bac7 100%);
+    --bg: linear-gradient(135deg, #d7d9e2, #c7c9d4, #b8bac7);
     --text: #111;
     --card-bg: #e9e9f0;
     --border: #cacaca;
@@ -28,7 +31,7 @@
 }
 
 body.dark {
-    --bg: linear-gradient(135deg, #0e1324 0%, #1a1a2e 50%, #16213e 100%);
+    --bg: linear-gradient(135deg, #0e1324, #1a1a2e, #16213e);
     --text: white;
     --card-bg: #111;
     --border: #111;
@@ -42,70 +45,179 @@ body.dark {
     --search-border: #444;
 }
 
+
 /* =========================================================
    GLOBAL
 ========================================================= */
 body {
     margin: 0;
     padding: 0 0 100px 0;
-    font-family: "Magic", sans-serif;
+    font-family: "DumFont", sans-serif;
     background: var(--bg);
     color: var(--text);
 }
 
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Magic", serif;
+    font-weight: normal;
+}
+
+
 /* =========================================================
-   HEADER
+   BOUTON THEME DESKTOP
 ========================================================= */
-header nav {
-    background-color: var(--header-bg);
+#theme-toggle-desktop {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 35px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #ffc400;
+    z-index: 2000;
+    transition: 0.3s;
+}
+
+#theme-toggle-desktop:hover {
+    transform: scale(1.2);
+}
+
+/* Cacher sur mobile */
+@media (max-width: 600px) {
+    #theme-toggle-desktop {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+nav {
+    background: var(--header-bg);
     color: var(--header-text);
     display: flex;
     align-items: center;
-    gap: 300px;
+    justify-content: space-between;
+    padding: 15px 25px;
+    position: relative;
 }
 
-header nav img {
+nav img {
+    height: 60px;
+}
+
+/* Centrage du menu */
+nav .navigation {
+    flex: 1;
     display: flex;
-    align-items: left;
+    justify-content: center;
 }
 
-header nav .navigation {
-    font-size: 40px;
-}
-
-header nav .navigation ol {
+nav .navigation ol {
     list-style: none;
     display: flex;
-    gap: 150px;
+    gap: 60px;
+    margin: 0;
+    padding: 0;
 }
 
-header nav .navigation ol li a {
+nav .navigation ol li a {
     text-decoration: none;
     color: var(--header-text);
+    font-size: 30px;
+    padding: 8px 15px;
+    border-radius: 10px;
+    transition: 0.2s;
 }
 
-header nav .navigation ol li a:hover {
+nav .navigation ol li a:hover {
     color: #b58801;
 }
 
+nav .navigation ol li a.active {
+    background: rgba(255, 166, 0, 0.25);
+}
+
+
 /* =========================================================
-   THEME TOGGLE BUTTON
+   BOUTON THEME MOBILE (dans le menu burger)
 ========================================================= */
-#theme-toggle {
-    position: absolute;
-    right: 20px;
-    top: 20px;
-    background: none;
-    border: 2px solid var(--border);
-    color: var(--text);
+nav .navigation #theme-toggle-mobile {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 15px;
     font-size: 30px;
-    padding: 5px 10px;
-    border-radius: 8px;
+    border-radius: 10px;
+    background: none;
+    border: none;
+    color: var(--header-text);
+    cursor: pointer;
+    text-align: left;
+}
+
+
+/* =========================================================
+   BURGER
+========================================================= */
+#burger {
+    display: none;
+    font-size: 40px;
+    background: none;
+    border: none;
+    color: var(--header-text);
     cursor: pointer;
 }
 
+
+/* TABLETTE */
+@media (max-width: 1024px) {
+    nav .navigation ol {
+        gap: 20px;
+    }
+}
+
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    #burger {
+        display: block;
+    }
+
+    nav .navigation {
+        display: none;
+        position: absolute;
+        top: 80px;
+        right: 20px;
+        background: var(--header-bg);
+        padding: 20px;
+        border-radius: 10px;
+        z-index: 3000;
+    }
+
+    nav .navigation.open {
+        display: block;
+    }
+
+    nav .navigation ol {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav .navigation #theme-toggle-mobile {
+        display: block;
+        width: 100%;
+        text-align: left;
+        font-size: 28px;
+        padding-left: 5px;
+    }
+}
+
+
 /* =========================================================
-   SEARCH BAR
+   BARRE DE RECHERCHE
 ========================================================= */
 .search-container {
     position: relative;
@@ -135,46 +247,53 @@ header nav .navigation ol li a:hover {
 .search-icon img {
     width: 30px;
     height: 30px;
-    opacity: 0.9;
-}
-
-main h2 {
-    font-size: 70px;
-    font-weight: normal;
-    text-align: center;
-}
-
-main .characters h3,
-main .wand h3,
-main .spells h3,
-main .potions h3 {
-    font-size: 40px;
-    font-weight: normal;
-    color: var(--text);
-}
-
-main .characters p,
-main .wand p,
-main .spells p,
-main .potions p {
-    font-size: 30px;
-    white-space: pre-line;
-    color: var(--text);
-}
-
-main .characters,
-main .wand,
-main .spells,
-main .potions {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    padding: 20px;
 }
 
 
 /* =========================================================
-   CARDS (personnages, baguettes, sorts)
+   TITRE DE PAGE
+========================================================= */
+main h2 {
+    font-size: 70px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   GRILLE DES CARTES
+========================================================= */
+.characters,
+.wand,
+.spells,
+.potions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 20px;
+}
+
+@media (max-width: 1024px) {
+    .characters,
+    .wand,
+    .spells,
+    .potions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .characters,
+    .wand,
+    .spells,
+    .potions {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   CARTES
 ========================================================= */
 .characters article,
 .wand article,
@@ -182,8 +301,7 @@ main .potions {
 .potions article {
     padding: 15px;
     border-radius: 10px;
-    color: var(--text);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    transition: 0.2s;
 }
 
 /* Cartes SANS maison */
@@ -191,84 +309,93 @@ main .potions {
 .wand article:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
 .spells article:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
 .potions article:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff) {
-    background: var(--card-bg);
     border: 4px solid var(--border);
+    background: var(--card-bg);
 }
 
-main .characters img,
-main .potions img {
-    width: 200px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 10px;
+/* Titres */
+.characters article h3,
+.wand article h3,
+.spells article h3,
+.potions article h3 {
+    font-size: 40px;
+    margin-bottom: 10px;
+    font-weight: normal;
 }
 
-/* =========================================================
-   HOUSE COLORS
-========================================================= */
+/* Texte */
+.characters article p,
+.wand article p,
+.spells article p,
+.potions article p {
+    font-size: 28px;
+    white-space: pre-line;
+}
+
+/* Couleurs des maisons */
 .gryffindor {
-    border-color: #740001;
-    background: linear-gradient(145deg, rgba(116, 0, 1, 0.2), rgba(211, 37, 37, 0.1));
+    border: 4px solid #740001;
+    background: linear-gradient(145deg, rgba(116,0,1,0.2), rgba(211,37,37,0.1));
 }
 
 .slytherin {
-    border-color: #1a472a;
-    background: linear-gradient(145deg, rgba(0, 116, 1, 0.2), rgba(17, 203, 60, 0.1));
+    border: 4px solid #1a472a;
+    background: linear-gradient(145deg, rgba(0,116,1,0.2), rgba(17,203,60,0.1));
 }
 
 .ravenclaw {
-    border-color: #0e1a40;
-    background: linear-gradient(145deg, rgba(0, 1, 116, 0.2), rgba(170, 170, 170, 0.1));
+    border: 4px solid #0e1a40;
+    background: linear-gradient(145deg, rgba(0,1,116,0.2), rgba(170,170,170,0.1));
 }
 
 .hufflepuff {
-    border-color: #ffdb00;
-    background: linear-gradient(145deg, rgba(194, 174, 0, 0.2), rgba(142, 142, 0, 0.1));
+    border: 4px solid #ffdb00;
+    background: linear-gradient(145deg, rgba(194,174,0,0.2), rgba(142,142,0,0.1));
 }
 
-/* =========================================================
-   HOVER EFFECTS
-========================================================= */
+/* Hover maisons */
+.gryffindor:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #b30000;
+    border-color: #b30000;
+}
 
-/* Hover par défaut (sans maison) */
+.slytherin:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #0a7a33;
+    border-color: #0a7a33;
+}
+
+.ravenclaw:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #0047b3;
+    border-color: #0047b3;
+}
+
+.hufflepuff:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #d4af37;
+    border-color: #d4af37;
+}
+
+/* Hover par défaut */
 .characters article:hover:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
 .wand article:hover:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
+.spells article:hover:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff),
 .potions article:hover:not(.gryffindor):not(.slytherin):not(.ravenclaw):not(.hufflepuff) {
     transform: translateY(-10px);
     box-shadow: 0 0 20px var(--hover-default);
     border-color: var(--hover-default);
 }
 
-/* Hover par maison */
-.characters article.gryffindor:hover,
-.wand article.gryffindor:hover {
-    box-shadow: 0 0 20px #b30000;
-    border-color: #b30000;
+.characters img,
+.potions img {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
-.characters article.slytherin:hover,
-.wand article.slytherin:hover {
-    box-shadow: 0 0 20px #0a7a33;
-    border-color: #0a7a33;
-}
-
-.characters article.ravenclaw:hover,
-.wand article.ravenclaw:hover {
-    box-shadow: 0 0 20px #0047b3;
-    border-color: #0047b3;
-}
-
-.characters article.hufflepuff:hover,
-.wand article.hufflepuff:hover {
-    box-shadow: 0 0 20px #d4af37;
-    border-color: #d4af37;
-}
-
-/* Sorts hover */
-main .spells article:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 0 20px #d4af37;
-}
 
 /* =========================================================
    FOOTER
@@ -283,5 +410,4 @@ footer {
     padding: 10px 0;
     font-size: 20px;
     border-top: 2px solid #ffc400;
-    z-index: 1000;
 }
